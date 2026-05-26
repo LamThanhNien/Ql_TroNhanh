@@ -1,0 +1,62 @@
+export interface ConfigResponse {
+  config_id: number;
+  website_name?: string;
+  logo_url?: string;
+  contact_phone?: string;
+  contact_email?: string;
+  address?: string;
+  payment_api_key?: string;
+  payment_return_url?: string;
+  momo_partner_code?: string;
+  bank_short_code?: string;
+  bank_account_number?: string;
+  bank_account_name?: string;
+  electric_price?: number;
+  water_price?: number;
+  tax_business_code?: "55203" | "5520" | "5590";
+  tax_authority_name?: string;
+  tax_authority_code?: string;
+  tax_declaration_kind?: "FIRST" | "SUPPLEMENT";
+  tax_declaration_supplement_no?: number | null;
+  tax_business_address?: string;
+  tax_business_district?: string;
+  tax_business_province?: string;
+  tax_threshold_vnd?: number;
+  tax_vat_rate?: number;
+  tax_pit_rate?: number;
+  tax_pit_basis?: "EXCESS" | "FULL";
+  tax_law_reference?: string;
+  meter_mode?: "MANUAL" | "IOT";
+}
+
+export interface ConfigUpdate {
+  website_name?: string;
+  logo_url?: string;
+  contact_phone?: string;
+  contact_email?: string;
+  address?: string;
+  payment_api_key?: string;
+  payment_secret_key?: string;
+  payment_return_url?: string;
+  momo_partner_code?: string;
+  bank_short_code?: string;
+  bank_account_number?: string;
+  bank_account_name?: string;
+  sepay_webhook_token?: string;
+  electric_price?: number;
+  water_price?: number;
+  tax_business_code?: "55203" | "5520" | "5590";
+  tax_authority_name?: string;
+  tax_authority_code?: string;
+  tax_declaration_kind?: "FIRST" | "SUPPLEMENT";
+  tax_declaration_supplement_no?: number | null;
+  tax_business_address?: string;
+  tax_business_district?: string;
+  tax_business_province?: string;
+  tax_threshold_vnd?: number;
+  tax_vat_rate?: number;
+  tax_pit_rate?: number;
+  tax_pit_basis?: "EXCESS" | "FULL";
+  tax_law_reference?: string;
+  meter_mode?: "MANUAL" | "IOT";
+}

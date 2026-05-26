@@ -1,0 +1,255 @@
+=== BUILD LOG [dep_20260512_102229_d1b848] ===
+Command: pio run
+CWD: C:\Users\Max\Desktop\QuanLyTro\services\mqtt-broker\Code_esp32\Esp32demo
+Exit code: 0
+
+--- STDOUT ---
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing esp32-s3-devkitc-1 (board: esp32-s3-devkitc-1; platform: espressif32; framework: arduino)
+--------------------------------------------------------------------------------
+Platform Manager: Installing espressif32
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Platform Manager: espressif32@7.0.0 has been installed!
+Tool Manager: Installing espressif/toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5 has been installed!
+Tool Manager: Installing espressif/toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-riscv32-esp@8.4.0+2021r2-patch5 has been installed!
+Tool Manager: Installing platformio/framework-arduinoespressif32 @ ~3.20017.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: framework-arduinoespressif32@3.20017.241212+sha.dcc1105b has been installed!
+Tool Manager: Installing platformio/tool-esptoolpy @ ~2.41100.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Collecting cryptography~=45.0.3
+  Downloading cryptography-45.0.7-cp37-abi3-win_amd64.whl.metadata (5.7 kB)
+Collecting ecdsa~=0.19.1
+  Downloading ecdsa-0.19.2-py2.py3-none-any.whl.metadata (29 kB)
+Collecting bitstring~=4.3.1
+  Downloading bitstring-4.3.1-py3-none-any.whl.metadata (5.3 kB)
+Collecting reedsolo~=1.7.0
+  Downloading reedsolo-1.7.0-py3-none-any.whl.metadata (23 kB)
+Collecting intelhex~=2.3.0
+  Downloading intelhex-2.3.0-py2.py3-none-any.whl.metadata (2.7 kB)
+Collecting cffi>=1.14 (from cryptography~=45.0.3)
+  Using cached cffi-2.0.0-cp310-cp310-win_amd64.whl.metadata (2.6 kB)
+Collecting six>=1.9.0 (from ecdsa~=0.19.1)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting bitarray<4.0,>=3.0.0 (from bitstring~=4.3.1)
+  Downloading bitarray-3.8.1-cp310-cp310-win_amd64.whl.metadata (35 kB)
+Collecting pycparser (from cffi>=1.14->cryptography~=45.0.3)
+  Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Downloading cryptography-45.0.7-cp37-abi3-win_amd64.whl (3.4 MB)
+   ---------------------------------------- 3.4/3.4 MB 15.3 MB/s  0:00:00
+Downloading ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+Downloading bitstring-4.3.1-py3-none-any.whl (71 kB)
+Downloading reedsolo-1.7.0-py3-none-any.whl (32 kB)
+Downloading intelhex-2.3.0-py2.py3-none-any.whl (50 kB)
+Downloading bitarray-3.8.1-cp310-cp310-win_amd64.whl (149 kB)
+Using cached cffi-2.0.0-cp310-cp310-win_amd64.whl (182 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+Installing collected packages: reedsolo, intelhex, bitarray, six, pycparser, bitstring, ecdsa, cffi, cryptography
+
+Successfully installed bitarray-3.8.1 bitstring-4.3.1 cffi-2.0.0 cryptography-45.0.7 ecdsa-0.19.2 intelhex-2.3.0 pycparser-3.0 reedsolo-1.7.0 six-1.17.0
+Tool Manager: tool-esptoolpy@2.41100.0 has been installed!
+Tool Manager: Installing platformio/tool-scons @ ~4.40801.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.40801.0 has been installed!
+Library Manager: Installing knolleary/PubSubClient @ ^2.8
+Downloading 0% 10% 20%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: PubSubClient@2.8.0 has been installed!
+Library Manager: Installing tzapu/WiFiManager @ ^2.0.16
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: WiFiManager@2.0.17 has been installed!
+Library Manager: Installing bblanchon/ArduinoJson @ ^7.0.4
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: ArduinoJson@7.4.3 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (7.0.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+Converting Esp32demo.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- PubSubClient @ 2.8.0
+|-- WiFiManager @ 2.0.17
+|-- ArduinoJson @ 7.4.3
+|-- ESPmDNS @ 2.0.0
+|-- HTTPClient @ 2.0.0
+|-- Preferences @ 2.0.0
+|-- Update @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio\build\esp32-s3-devkitc-1\src\Esp32demo.ino.cpp.o
+Building .pio\build\esp32-s3-devkitc-1\bootloader.bin
+Generating partitions .pio\build\esp32-s3-devkitc-1\partitions.bin
+Compiling .pio\build\esp32-s3-devkitc-1\lib8ab\PubSubClient\PubSubClient.cpp.o
+esptool.py v4.11.0
+Creating esp32s3 image...
+Merged 1 ELF section
+Successfully created esp32s3 image.
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFi.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiClient.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiServer.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib586\WiFi\WiFiUdp.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib8df\DNSServer\DNSServer.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\libf30\ESPmDNS\ESPmDNS.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib57d\Update\HttpsOTAUpdate.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib57d\Update\Updater.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib4ed\FS\FS.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib4ed\FS\vfs_api.cpp.o
+Archiving .pio\build\esp32-s3-devkitc-1\libf30\libESPmDNS.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib586\libWiFi.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib57d\libUpdate.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib8ab\libPubSubClient.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib8df\libDNSServer.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib8ab\libPubSubClient.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib57d\libUpdate.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib586\libWiFi.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib8df\libDNSServer.a
+Indexing .pio\build\esp32-s3-devkitc-1\libf30\libESPmDNS.a
+Compiling .pio\build\esp32-s3-devkitc-1\lib063\WebServer\Parsing.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib063\WebServer\WebServer.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib063\WebServer\detail\mimetable.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib9ec\WiFiManager\WiFiManager.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib17a\WiFiClientSecure\WiFiClientSecure.cpp.o
+Archiving .pio\build\esp32-s3-devkitc-1\lib4ed\libFS.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib4ed\libFS.a
+Compiling .pio\build\esp32-s3-devkitc-1\lib17a\WiFiClientSecure\esp_crt_bundle.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib17a\WiFiClientSecure\ssl_client.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\lib529\HTTPClient\HTTPClient.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\liba05\Preferences\Preferences.cpp.o
+Archiving .pio\build\esp32-s3-devkitc-1\lib063\libWebServer.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib063\libWebServer.a
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\Esp.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\HWCDC.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\HardwareSerial.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\IPAddress.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\IPv6Address.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\MD5Builder.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\Print.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\Stream.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\StreamString.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\USB.cpp.o
+Archiving .pio\build\esp32-s3-devkitc-1\lib529\libHTTPClient.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib9ec\libWiFiManager.a
+Archiving .pio\build\esp32-s3-devkitc-1\lib17a\libWiFiClientSecure.a
+Archiving .pio\build\esp32-s3-devkitc-1\liba05\libPreferences.a
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\USBCDC.cpp.o
+Indexing .pio\build\esp32-s3-devkitc-1\lib529\libHTTPClient.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib9ec\libWiFiManager.a
+Indexing .pio\build\esp32-s3-devkitc-1\lib17a\libWiFiClientSecure.a
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\USBMSC.cpp.o
+Indexing .pio\build\esp32-s3-devkitc-1\liba05\libPreferences.a
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\WString.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\base64.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\cbuf.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-adc.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-bt.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-dac.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-misc.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-psram.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-spi.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-time.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-timer.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-tinyusb.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-touch.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\esp32-hal-uart.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\firmware_msc_fat.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\libb64\cdecode.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\libb64\cencode.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\main.cpp.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\stdlib_noniso.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\wiring_pulse.c.o
+Compiling .pio\build\esp32-s3-devkitc-1\FrameworkArduino\wiring_shift.c.o
+Archiving .pio\build\esp32-s3-devkitc-1\libFrameworkArduino.a
+Indexing .pio\build\esp32-s3-devkitc-1\libFrameworkArduino.a
+Linking .pio\build\esp32-s3-devkitc-1\firmware.elf
+Retrieving maximum program size .pio\build\esp32-s3-devkitc-1\firmware.elf
+Checking size .pio\build\esp32-s3-devkitc-1\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  14.8% (used 48340 bytes from 327680 bytes)
+Flash: [=====     ]  47.0% (used 923201 bytes from 1966080 bytes)
+Building .pio\build\esp32-s3-devkitc-1\firmware.bin
+esptool.py v4.11.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+======================== [SUCCESS] Took 329.59 seconds ========================
+
+Environment         Status    Duration
+------------------  --------  ------------
+esp32-s3-devkitc-1  SUCCESS   00:05:29.592
+========================= 1 succeeded in 00:05:29.592 =========================
+
+--- STDERR ---
+C:\Users\Max\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.4.0) or chardet (7.4.3)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+C:\Users\Max\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.4.0) or chardet (7.4.3)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino: In function 'void otaPublishStatus(const char*, const char*, int, const char*)':
+C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:446:5: warning: 'template<unsigned int N> class ArduinoJson::V743PB22::StaticJsonDocument' is deprecated: use JsonDocument instead [-Wdeprecated-declarations]
+     StaticJsonDocument<384> doc;
+     ^~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.hpp:65,
+                 from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.h:9,
+                 from C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:20:
+.pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson/compatibility.hpp:63:58: note: declared here
+ class ARDUINOJSON_DEPRECATED("use JsonDocument instead") StaticJsonDocument
+                                                          ^~~~~~~~~~~~~~~~~~
+C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino: In function 'void onMqttMessage(char*, byte*, unsigned int)':
+C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:631:5: warning: 'template<unsigned int N> class ArduinoJson::V743PB22::StaticJsonDocument' is deprecated: use JsonDocument instead [-Wdeprecated-declarations]
+     StaticJsonDocument<1024> doc;
+     ^~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.hpp:65,
+                 from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.h:9,
+                 from C:/Users/Max/Desktop/QuanLyTro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:20:
+.pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson/compatibility.hpp:63:58: note: declared here
+ class ARDUINOJSON_DEPRECATED("use JsonDocument instead") StaticJsonDocument
+                                                          ^~~~~~~~~~~~~~~~~~
+

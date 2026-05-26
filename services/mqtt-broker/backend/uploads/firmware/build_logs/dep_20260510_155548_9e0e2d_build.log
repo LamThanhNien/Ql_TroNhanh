@@ -1,0 +1,71 @@
+=== BUILD LOG [dep_20260510_155548_9e0e2d] ===
+Command: pio run
+CWD: D:\NCKH\quan-ly-tro\services\mqtt-broker\Code_esp32\Esp32demo
+Exit code: 0
+
+--- STDOUT ---
+Processing esp32-s3-devkitc-1 (platform: espressif32; board: esp32-s3-devkitc-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (7.0.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+Converting Esp32demo.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- PubSubClient @ 2.8.0
+|-- WiFiManager @ 2.0.17
+|-- ArduinoJson @ 7.4.3
+|-- ESPmDNS @ 2.0.0
+|-- HTTPClient @ 2.0.0
+|-- Preferences @ 2.0.0
+|-- Update @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio\build\esp32-s3-devkitc-1\src\Esp32demo.ino.cpp.o
+Linking .pio\build\esp32-s3-devkitc-1\firmware.elf
+Retrieving maximum program size .pio\build\esp32-s3-devkitc-1\firmware.elf
+Checking size .pio\build\esp32-s3-devkitc-1\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  14.8% (used 48340 bytes from 327680 bytes)
+Flash: [=====     ]  47.0% (used 923177 bytes from 1966080 bytes)
+Building .pio\build\esp32-s3-devkitc-1\firmware.bin
+esptool.py v4.11.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 73.46 seconds =========================
+
+--- STDERR ---
+D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino: In function 'void otaPublishStatus(const char*, const char*, int, const char*)':
+D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:480:3: warning: 'template<unsigned int N> class ArduinoJson::V743PB22::StaticJsonDocument' is deprecated: use JsonDocument instead [-Wdeprecated-declarations]
+   StaticJsonDocument<384> doc;
+   ^~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.hpp:65,
+                 from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.h:9,
+                 from D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:14:
+.pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson/compatibility.hpp:63:58: note: declared here
+ class ARDUINOJSON_DEPRECATED("use JsonDocument instead") StaticJsonDocument
+                                                          ^~~~~~~~~~~~~~~~~~
+D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino: In function 'void onMqttMessage(char*, byte*, unsigned int)':
+D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:676:3: warning: 'template<unsigned int N> class ArduinoJson::V743PB22::StaticJsonDocument' is deprecated: use JsonDocument instead [-Wdeprecated-declarations]
+   StaticJsonDocument<1024> doc;
+   ^~~~~~~~~~~~~~~~~~
+In file included from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.hpp:65,
+                 from .pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson.h:9,
+                 from D:/NCKH/quan-ly-tro/services/mqtt-broker/Code_esp32/Esp32demo/Esp32demo.ino:14:
+.pio/libdeps/esp32-s3-devkitc-1/ArduinoJson/src/ArduinoJson/compatibility.hpp:63:58: note: declared here
+ class ARDUINOJSON_DEPRECATED("use JsonDocument instead") StaticJsonDocument
+                                                          ^~~~~~~~~~~~~~~~~~
+

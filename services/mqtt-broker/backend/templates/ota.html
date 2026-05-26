@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTA Update & Retrain - IoT Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { border-bottom: 3px solid var(--primary); color: var(--primary); font-weight: 600; }
+    .tab-inactive { border-bottom: 3px solid transparent; color: #6b7280; }
+    .tab-inactive:hover { color: #374151; border-bottom-color: #d1d5db; }
+    .status-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+    .status-success { background: #dcfce7; color: #166534; }
+    .status-fail { background: #fee2e2; color: #991b1b; }
+    .status-progress { background: #dbeafe; color: #1e40af; }
+    .status-pending { background: #f3f4f6; color: #374151; }
+    .status-deploying { background: #fef3c7; color: #92400e; }
+    .spinner { border: 3px solid #e5e7eb; border-top: 3px solid var(--primary); border-radius: 50%; width: 20px; height: 20px; animation: spin 0.8s linear infinite; display: inline-block; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .fade-in { animation: fadeIn 0.3s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; }
+    .btn { padding: 8px 20px; border-radius: 8px; font-weight: 500; font-size: 0.875rem; cursor: pointer; transition: all 0.15s; border: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-danger:disabled { background: #fca5a5; cursor: not-allowed; }
+    .btn-outline { background: white; color: #374151; border: 1px solid #d1d5db; }
+    .btn-outline:hover { background: #f9fafb; border-color: #9ca3af; }
+    .input-field { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.875rem; }
+    .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .log-box { background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 16px; font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.8rem; max-height: 400px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; }
+    .event-item { padding: 8px 12px; border-left: 3px solid #e5e7eb; margin-bottom: 4px; font-size: 0.8rem; }
+    .event-item.event-success { border-left-color: var(--success); background: #f0fdf4; }
+    .event-item.event-fail { border-left-color: var(--danger); background: #fef2f2; }
+    .event-item.event-progress { border-left-color: var(--primary); background: #eff6ff; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 10px 12px; background: #f9fafb; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #e5e7eb; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f3f4f6; font-size: 0.875rem; }
+    tr:hover { background: #f9fafb; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">IoT Device Management</h1>
+        <p class="text-sm text-gray-500 mt-1">OTA Update & AI Retrain Dashboard</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="connectionStatus" class="status-badge status-success">Connected</span>
+        <a href="/apidocs" class="btn btn-outline text-xs">API Docs</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-gray-200 mb-6">
+      <button id="tabOta" onclick="switchTab('ota')" class="px-6 py-3 text-sm tab-active">OTA Update</button>
+      <button id="tabRetrain" onclick="switchTab('retrain')" class="px-6 py-3 text-sm tab-inactive">Retrain AI</button>
+      <button id="tabDeployments" onclick="switchTab('deployments')" class="px-6 py-3 text-sm tab-inactive">Deployments</button>
+    </div>
+
+    <!-- OTA Update Tab -->
+    <div id="panelOta" class="fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left: Device List -->
+        <div class="lg:col-span-1">
+          <div class="card p-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-semibold text-gray-900">Devices</h2>
+              <button onclick="loadDevices()" class="btn btn-outline text-xs">Refresh</button>
+            </div>
+            <div id="deviceList" class="space-y-2">
+              <div class="text-center py-8 text-gray-400">Loading devices...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Device Detail & Actions -->
+        <div class="lg:col-span-2">
+          <div id="deviceDetail" class="card p-6" style="display:none;">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h2 id="detailDeviceId" class="text-lg font-bold text-gray-900"></h2>
+                <p id="detailDeviceStatus" class="text-sm text-gray-500 mt-1"></p>
+              </div>
+              <div class="flex gap-2">
+                <button id="btnOtaDeploy" onclick="triggerRetainDeploy()" class="btn btn-primary">
+                  Retrain & Deploy
+                </button>
+                <button id="btnRollback" onclick="triggerRollback()" class="btn btn-danger">
+                  Rollback
+                </button>
+                <button id="btnResetStatus" onclick="resetDeviceStatus()" class="btn btn-outline" style="display:none;">
+                  Reset Status
+                </button>
+              </div>
+            </div>
+
+            <!-- Device Info -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-gray-50 rounded-lg p-3">
+                <div class="text-xs text-gray-500">Current Version</div>
+                <div id="detailVersion" class="text-sm font-semibold text-gray-900 mt-1">-</div>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-3">
+                <div class="text-xs text-gray-500">Last Seen</div>
+                <div id="detailLastSeen" class="text-sm font-semibold text-gray-900 mt-1">-</div>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-3">
+                <div class="text-xs text-gray-500">Releases</div>
+                <div id="detailReleaseCount" class="text-sm font-semibold text-gray-900 mt-1">0</div>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-3">
+                <div class="text-xs text-gray-500">Latest Deployment</div>
+                <div id="detailLatestDeploy" class="text-sm font-semibold text-gray-900 mt-1">-</div>
+              </div>
+            </div>
+
+            <!-- Retrain Options -->
+            <div class="border-t pt-4 mb-4">
+              <h3 class="font-semibold text-gray-900 mb-3">Retrain Options</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-gray-500 mb-1">History Limit</label>
+                  <input id="historyLimit" type="number" value="1000" min="100" max="10000" class="input-field">
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-500 mb-1">Public Base URL (optional)</label>
+                  <input id="publicBaseUrl" type="text" placeholder="http://your-server:5000" class="input-field">
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Log -->
+            <div class="border-t pt-4">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-gray-900">Action Log</h3>
+                <div id="deploySpinner" style="display:none;"><span class="spinner"></span></div>
+              </div>
+              <div id="actionLog" class="log-box">Waiting for action...</div>
+            </div>
+          </div>
+
+          <div id="noDeviceSelected" class="card p-12 text-center">
+            <div class="text-gray-400 text-lg">Select a device from the list to view details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retrain Tab -->
+    <div id="panelRetrain" class="fade-in" style="display:none;">
+      <div class="card p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">AI Model Retrain</h2>
+        <p class="text-sm text-gray-500 mb-6">Trigger retrain anomaly detection model for a specific device. The system will fetch historical data, train a One-Class SVM model, and export anomaly rules for ESP32.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">Device ID</label>
+            <select id="retrainDeviceId" class="input-field">
+              <option value="">Select device...</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">History Limit</label>
+            <input id="retrainHistoryLimit" type="number" value="1000" min="100" max="10000" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">Public Base URL (optional)</label>
+            <input id="retrainPublicUrl" type="text" placeholder="http://your-server:5000" class="input-field">
+          </div>
+        </div>
+
+        <div class="flex gap-3 mb-6">
+          <button id="btnRetrain" onclick="triggerRetrain()" class="btn btn-primary">
+            Start Retrain & Deploy
+          </button>
+          <button onclick="clearRetrainLog()" class="btn btn-outline">Clear Log</button>
+        </div>
+
+        <div class="border-t pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-gray-900">Retrain Log</h3>
+            <div id="retrainSpinner" style="display:none;"><span class="spinner"></span></div>
+          </div>
+          <div id="retrainLog" class="log-box">Ready to start retrain...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deployments Tab -->
+    <div id="panelDeployments" class="fade-in" style="display:none;">
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-gray-900">Deployment History</h2>
+          <button onclick="loadDeployments()" class="btn btn-outline text-xs">Refresh</button>
+        </div>
+        <div id="deploymentList">
+          <div class="text-center py-8 text-gray-400">Loading deployments...</div>
+        </div>
+      </div>
+
+      <!-- Deployment Detail Modal -->
+      <div id="deploymentDetailModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style="display:none;">
+        <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-hidden">
+          <div class="flex items-center justify-between p-4 border-b">
+            <h3 id="modalTitle" class="font-bold text-gray-900">Deployment Detail</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+          </div>
+          <div id="modalBody" class="p-4 overflow-y-auto max-h-[60vh]">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '';
+    let selectedDeviceId = null;
+    let devices = {};
+
+    // Tab switching
+    function switchTab(tab) {
+      document.querySelectorAll('[id^="tab"]').forEach(t => {
+        t.className = t.id === 'tab' + capitalize(tab) ? 'px-6 py-3 text-sm tab-active' : 'px-6 py-3 text-sm tab-inactive';
+      });
+      document.getElementById('panelOta').style.display = tab === 'ota' ? 'block' : 'none';
+      document.getElementById('panelRetrain').style.display = tab === 'retrain' ? 'block' : 'none';
+      document.getElementById('panelDeployments').style.display = tab === 'deployments' ? 'block' : 'none';
+
+      if (tab === 'retrain') loadRetrainDevices();
+      if (tab === 'deployments') loadDeployments();
+    }
+
+    function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    // API helpers
+    async function api(path, opts = {}) {
+      try {
+        const resp = await fetch(API_BASE + path, {
+          headers: { 'Content-Type': 'application/json', ...opts.headers },
+          ...opts,
+        });
+        const data = await resp.json();
+        return { ok: resp.ok, status: resp.status, data };
+      } catch (e) {
+        return { ok: false, status: 0, data: { error: e.message } };
+      }
+    }
+
+    function appendLog(logId, msg, type = 'info') {
+      const el = document.getElementById(logId);
+      const time = new Date().toLocaleTimeString();
+      const prefix = type === 'error' ? '[ERROR]' : type === 'success' ? '[OK]' : '[INFO]';
+      el.textContent += `\n${time} ${prefix} ${msg}`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '-';
+      try { return new Date(ts).toLocaleString(); } catch { return ts; }
+    }
+
+    function statusBadge(status) {
+      const s = (status || '').toUpperCase();
+      let cls = 'status-pending';
+      if (['ONLINE', 'OTA_SUCCESS'].includes(s)) cls = 'status-success';
+      else if (['OTA_FAIL', 'OFFLINE'].includes(s)) cls = 'status-fail';
+      else if (['DEPLOYING', 'OTA_IN_PROGRESS'].includes(s)) cls = 'status-deploying';
+      return `<span class="status-badge ${cls}">${s || 'UNKNOWN'}</span>`;
+    }
+
+    // Load devices
+    async function loadDevices() {
+      const res = await api('/api/ota/devices');
+      const el = document.getElementById('deviceList');
+      if (!res.ok) {
+        el.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load devices</div>';
+        return;
+      }
+
+      const deviceList = res.data.devices || res.data;
+      if (!Array.isArray(deviceList) || deviceList.length === 0) {
+        el.innerHTML = '<div class="text-center py-8 text-gray-400">No devices found</div>';
+        return;
+      }
+
+      devices = {};
+      el.innerHTML = deviceList.map(d => {
+        const id = d.device_id || d.id;
+        devices[id] = d;
+        return `
+          <div onclick="selectDevice('${id}')" class="p-3 rounded-lg cursor-pointer hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-all ${selectedDeviceId === id ? 'bg-blue-50 border-blue-300' : ''}" id="dev-${id}">
+            <div class="flex items-center justify-between">
+              <span class="font-medium text-sm text-gray-900">${id}</span>
+              ${statusBadge(d.status)}
+            </div>
+            <div class="text-xs text-gray-500 mt-1">v${d.current_version || 'unknown'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Select device
+    async function selectDevice(deviceId) {
+      selectedDeviceId = deviceId;
+      document.getElementById('noDeviceSelected').style.display = 'none';
+      document.getElementById('deviceDetail').style.display = 'block';
+
+      // Highlight selected
+      document.querySelectorAll('[id^="dev-"]').forEach(el => el.classList.remove('bg-blue-50', 'border-blue-300'));
+      const el = document.getElementById('dev-' + deviceId);
+      if (el) el.classList.add('bg-blue-50', 'border-blue-300');
+
+      document.getElementById('detailDeviceId').textContent = deviceId;
+
+      // Load device detail
+      const res = await api(`/api/devices/${deviceId}/deployments`);
+      if (res.ok) {
+        const d = res.data.device || {};
+        document.getElementById('detailVersion').textContent = d.current_version || '-';
+        document.getElementById('detailLastSeen').textContent = formatTime(d.last_seen_at);
+        document.getElementById('detailReleaseCount').textContent = (res.data.releases || []).length;
+        document.getElementById('detailDeviceStatus').innerHTML = statusBadge(d.status);
+
+        const latest = res.data.latest_deployment;
+        document.getElementById('detailLatestDeploy').textContent = latest ? `${latest.state} (${formatTime(latest.started_at)})` : '-';
+
+        // Show reset button for OTA_FAIL devices
+        const btnReset = document.getElementById('btnResetStatus');
+        if (d.status === 'OTA_FAIL') {
+          btnReset.style.display = 'inline-block';
+        } else {
+          btnReset.style.display = 'none';
+        }
+      }
+    }
+
+    // Trigger retrain & deploy
+    async function triggerRetainDeploy() {
+      if (!selectedDeviceId) return;
+      const logId = 'actionLog';
+      const el = document.getElementById(logId);
+      el.textContent = '';
+      document.getElementById('deploySpinner').style.display = 'block';
+      document.getElementById('btnOtaDeploy').disabled = true;
+
+      appendLog(logId, `Starting retrain & deploy for ${selectedDeviceId}...`);
+      appendLog(logId, `History limit: ${document.getElementById('historyLimit').value}`);
+
+      const res = await api(`/api/devices/${selectedDeviceId}/retrain-deploy`, {
+        method: 'POST',
+        body: JSON.stringify({
+          history_limit: parseInt(document.getElementById('historyLimit').value) || 1000,
+          public_base_url: document.getElementById('publicBaseUrl').value || undefined,
+        }),
+      });
+
+      document.getElementById('deploySpinner').style.display = 'none';
+      document.getElementById('btnOtaDeploy').disabled = false;
+
+      if (res.ok) {
+        appendLog(logId, `Deployment created: ${res.data.deployment_id}`, 'success');
+        appendLog(logId, `Version: ${res.data.version}`, 'success');
+        appendLog(logId, `Checksum: ${res.data.checksum}`, 'success');
+        appendLog(logId, `Firmware URL: ${res.data.firmware_url}`, 'success');
+        appendLog(logId, res.data.message, 'success');
+        selectDevice(selectedDeviceId);
+      } else {
+        appendLog(logId, `Failed: ${res.data.error || 'Unknown error'}`, 'error');
+        if (res.data.message) appendLog(logId, res.data.message, 'error');
+      }
+    }
+
+    // Trigger rollback
+    async function triggerRollback() {
+      if (!selectedDeviceId) return;
+      if (!confirm(`Rollback ${selectedDeviceId} to previous firmware version?`)) return;
+
+      const logId = 'actionLog';
+      const el = document.getElementById(logId);
+      el.textContent = '';
+      document.getElementById('deploySpinner').style.display = 'block';
+      document.getElementById('btnRollback').disabled = true;
+
+      appendLog(logId, `Starting rollback for ${selectedDeviceId}...`);
+
+      const res = await api(`/api/devices/${selectedDeviceId}/rollback`, {
+        method: 'POST',
+        body: JSON.stringify({
+          public_base_url: document.getElementById('publicBaseUrl').value || undefined,
+        }),
+      });
+
+      document.getElementById('deploySpinner').style.display = 'none';
+      document.getElementById('btnRollback').disabled = false;
+
+      if (res.ok) {
+        appendLog(logId, `Rollback deployment: ${res.data.deployment_id}`, 'success');
+        appendLog(logId, `Rollback from ${res.data.rollback_from} to ${res.data.rollback_to}`, 'success');
+        appendLog(logId, res.data.message, 'success');
+        selectDevice(selectedDeviceId);
+      } else {
+        appendLog(logId, `Rollback failed: ${res.data.error || 'Unknown error'}`, 'error');
+      }
+    }
+
+    // Retrain tab
+    async function loadRetrainDevices() {
+      const res = await api('/api/ota/devices');
+      const sel = document.getElementById('retrainDeviceId');
+      if (res.ok) {
+        const list = res.data.devices || res.data;
+        sel.innerHTML = '<option value="">Select device...</option>' +
+          (Array.isArray(list) ? list.map(d => `<option value="${d.device_id || d.id}">${d.device_id || d.id}</option>`).join('') : '');
+      }
+    }
+
+    async function triggerRetrain() {
+      const deviceId = document.getElementById('retrainDeviceId').value;
+      if (!deviceId) { alert('Please select a device'); return; }
+
+      const logId = 'retrainLog';
+      document.getElementById('retrainLog').textContent = '';
+      document.getElementById('retrainSpinner').style.display = 'block';
+      document.getElementById('btnRetrain').disabled = true;
+
+      appendLog(logId, `Starting retrain for ${deviceId}...`);
+      appendLog(logId, `History limit: ${document.getElementById('retrainHistoryLimit').value}`);
+
+      const res = await api(`/api/devices/${deviceId}/retrain-deploy`, {
+        method: 'POST',
+        body: JSON.stringify({
+          history_limit: parseInt(document.getElementById('retrainHistoryLimit').value) || 1000,
+          public_base_url: document.getElementById('retrainPublicUrl').value || undefined,
+        }),
+      });
+
+      document.getElementById('retrainSpinner').style.display = 'none';
+      document.getElementById('btnRetrain').disabled = false;
+
+      if (res.ok) {
+        appendLog(logId, `✓ Deployment: ${res.data.deployment_id}`, 'success');
+        appendLog(logId, `✓ Version: ${res.data.version}`, 'success');
+        appendLog(logId, `✓ Checksum: ${res.data.checksum}`, 'success');
+        appendLog(logId, `✓ ${res.data.message}`, 'success');
+      } else {
+        appendLog(logId, `✗ Failed: ${res.data.error || 'Unknown error'}`, 'error');
+        if (res.data.message) appendLog(logId, `✗ ${res.data.message}`, 'error');
+      }
+    }
+
+    function clearRetrainLog() {
+      document.getElementById('retrainLog').textContent = 'Ready to start retrain...';
+    }
+
+    // Deployments tab
+    async function loadDeployments() {
+      const el = document.getElementById('deploymentList');
+      el.innerHTML = '<div class="text-center py-8 text-gray-400">Loading...</div>';
+
+      const res = await api('/api/ota/devices');
+      if (!res.ok) {
+        el.innerHTML = '<div class="text-center py-8 text-red-500">Failed to load</div>';
+        return;
+      }
+
+      const list = res.data.devices || res.data;
+      if (!Array.isArray(list) || list.length === 0) {
+        el.innerHTML = '<div class="text-center py-8 text-gray-400">No devices</div>';
+        return;
+      }
+
+      let html = '<div class="overflow-x-auto"><table><thead><tr><th>Device</th><th>Latest Deployment</th><th>State</th><th>Started</th><th>Finished</th><th>Action</th></tr></thead><tbody>';
+
+      for (const d of list) {
+        const id = d.device_id || d.id;
+        const depRes = await api(`/api/devices/${id}/deployments`);
+        if (depRes.ok && depRes.data.latest_deployment) {
+          const dep = depRes.data.latest_deployment;
+          html += `<tr>
+            <td class="font-medium">${id}</td>
+            <td class="text-xs font-mono">${dep.deployment_id || '-'}</td>
+            <td>${statusBadge(dep.state)}</td>
+            <td class="text-xs">${formatTime(dep.started_at)}</td>
+            <td class="text-xs">${formatTime(dep.finished_at)}</td>
+            <td><button onclick="viewDeployment('${dep.deployment_id}')" class="text-blue-600 hover:underline text-xs">View</button></td>
+          </tr>`;
+        }
+      }
+
+      html += '</tbody></table></div>';
+      el.innerHTML = html;
+    }
+
+    async function viewDeployment(deploymentId) {
+      const res = await api(`/api/ota/deployments/${deploymentId}`);
+      if (!res.ok) return;
+
+      const dep = res.data;
+      document.getElementById('modalTitle').textContent = `Deployment: ${deploymentId}`;
+
+      let body = `
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div><span class="text-xs text-gray-500">Device:</span> <span class="font-medium">${dep.device_id}</span></div>
+          <div><span class="text-xs text-gray-500">State:</span> ${statusBadge(dep.state)}</div>
+          <div><span class="text-xs text-gray-500">Started:</span> ${formatTime(dep.started_at)}</div>
+          <div><span class="text-xs text-gray-500">Finished:</span> ${formatTime(dep.finished_at)}</div>
+        </div>
+      `;
+
+      if (dep.error_message) {
+        body += `<div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4"><span class="text-xs text-red-600">${dep.error_message}</span></div>`;
+      }
+
+      if (dep.events && dep.events.length > 0) {
+        body += '<h4 class="font-semibold text-sm mb-2">Events</h4>';
+        dep.events.forEach(ev => {
+          const cls = ev.status === 'success' ? 'event-success' : ev.status === 'fail' ? 'event-fail' : 'event-progress';
+          body += `<div class="event-item ${cls}"><span class="text-xs text-gray-500">${formatTime(ev.ts)}</span> <span class="font-medium">${ev.phase}</span> <span>${ev.status}</span> ${ev.message ? `<span class="text-gray-600">- ${ev.message}</span>` : ''}</div>`;
+        });
+      }
+
+      document.getElementById('modalBody').innerHTML = body;
+      document.getElementById('deploymentDetailModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('deploymentDetailModal').style.display = 'none';
+    }
+
+    // Reset device status
+    async function resetDeviceStatus() {
+      if (!selectedDeviceId) return;
+      if (!confirm(`Reset status for ${selectedDeviceId} to ONLINE?`)) return;
+
+      const res = await api(`/api/ota/devices/${selectedDeviceId}/reset-status`, {
+        method: 'POST',
+      });
+
+      if (res.ok) {
+        appendLog('actionLog', `Device status reset to ONLINE`, 'success');
+        selectDevice(selectedDeviceId);
+        loadDevices();
+      } else {
+        appendLog('actionLog', `Failed to reset status: ${res.data.error}`, 'error');
+      }
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDevices();
+    });
+  </script>
+</body>
+</html>

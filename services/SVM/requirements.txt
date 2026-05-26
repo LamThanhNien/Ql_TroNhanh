@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+joblib
+requests
+
+
+# pip install -r requirements.txt
+# cd "D:\NCKH\One-Class SVM"
+# pip install -r requirements.txt
+# python src\train_rule_export.py --input-json "D:\Downloads\sensor_export (13).json" --output-dir esp32_export
+# python src\train_rule_export.py --api-url "http://192.168.1.20:5000/api/devices/esp32_kitchen/history?limit=1000" --output-dir esp32_export

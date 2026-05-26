@@ -1,0 +1,71 @@
+[train] session start device_id=esp32_demo01 output=C:\Users\Max\Desktop\QuanLyTro\services\SVM\esp32_export
+{
+  "device_id": "esp32_demo01",
+  "source": "api:http://192.168.2.2:5000/api/devices/esp32_demo01/history?limit=1000",
+  "rows_raw": 437,
+  "rows_cleaned": 437,
+  "rows_clean_training": 407,
+  "feature_names": [
+    "x1_electricity_delta",
+    "x2_water_delta",
+    "x3_abs_electricity_dev",
+    "x4_abs_water_dev",
+    "x5_hour_sin",
+    "x6_hour_cos"
+  ],
+  "ema_alpha": 0.08,
+  "warmup_samples_recommended": 38,
+  "model_name": "SGDOneClassSVM",
+  "best_params": {
+    "nu": 0.06
+  },
+  "objective": 0.09598390605606397,
+  "threshold_percentile": 95.0,
+  "inlier_ratio_clean": 0.9484029484029484,
+  "inlier_ratio_all": 0.9519450800915332,
+  "outlier_ratio_all": 0.04805491990846682,
+  "weights_raw": [
+    98.58205390884898,
+    0.09075437037028648,
+    27.166735863984606,
+    -0.0054652753603291315,
+    -0.0023424271337197026,
+    0.020498412728421095
+  ],
+  "bias_raw": 0.01889543666313742,
+  "anomaly_score_offset": 0.4869321197944488,
+  "anomaly_threshold": 0.4856455024357444,
+  "anomaly_dynamic_range": 0.0035719354532829928,
+  "temporal_filter": {
+    "rolling_window": 30,
+    "sustained_e_threshold": 0.001,
+    "sustained_min_samples": 28,
+    "ratio_flat_max": 1.8537521702407207,
+    "water_suppress_max": 0.0,
+    "warmup_min_samples": 38,
+    "hard_electricity_kwh_per_min": 0.03,
+    "hard_water_l_per_min": 3.0,
+    "ratio_reset_consec": 3,
+    "ratio_reset_value": 2.653752170240721,
+    "new_load_min_samples": 30,
+    "new_load_e_multiplier": 2.5
+  },
+  "score_stats": {
+    "anomaly_min": -5.227654533415764,
+    "anomaly_max": 0.4898878984670023,
+    "anomaly_p95_clean": 0.4856455024357444,
+    "anomaly_p995_clean": 0.4892174378890274
+  }
+}
+
+Top-5 most anomalous timestamps:
+  - 2026-05-16 10:56:17+00:00 | score=0.489888 | electricity_delta=0.000014 | water_delta=0.000000
+  - 2026-05-16 10:56:27+00:00 | score=0.489543 | electricity_delta=0.000014 | water_delta=0.000000
+  - 2026-05-16 10:56:37+00:00 | score=0.489226 | electricity_delta=0.000014 | water_delta=0.000000
+  - 2026-05-16 10:56:47+00:00 | score=0.488934 | electricity_delta=0.000014 | water_delta=0.000000
+  - 2026-05-16 10:56:57+00:00 | score=0.488666 | electricity_delta=0.000014 | water_delta=0.000000
+
+Wrote: C:\Users\Max\Desktop\QuanLyTro\services\SVM\esp32_export\training_scored.csv
+Wrote: C:\Users\Max\Desktop\QuanLyTro\services\SVM\esp32_export\analysis_report.json
+Wrote: C:\Users\Max\Desktop\QuanLyTro\services\SVM\esp32_export\anomaly_rules.h
+Warm-up recommendation: ignore first 38 samples (approx 1/ema_alpha).

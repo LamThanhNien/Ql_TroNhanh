@@ -1,0 +1,79 @@
+# Prod compose — app services only.
+# Databases are external Dokploy-managed services; URLs come from env.
+# Deploy via Dokploy, which reads env vars from its UI.
+
+services:
+  mqtt-broker:
+    build: ./services/mqtt-broker
+    container_name: mqtt_broker
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # raw TCP for ESP32 — Dokploy port-forward, not Traefik
+    environment:
+      DATABASE_URL: ${IOT_DB_URL}
+      REQUIRE_MQTT_AUTH: "true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  main-backend:
+    build: ./Backend
+    container_name: quanlytro_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${MAIN_DB_URL}
+      MQTT_SERVICE_URL: http://mqtt-broker:5000
+      SECRET_KEY: ${SECRET_KEY}
+    depends_on:
+      mqtt-broker:
+        condition: service_started
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.quanlytro-api.rule=Host(`demo.qltro.online`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.quanlytro-api.entrypoints=websecure"
+      - "traefik.http.routers.quanlytro-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.quanlytro-api.loadbalancer.server.port=8001"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./Frontend
+    container_name: quanlytro_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: https://demo.qltro.online/api
+      INTERNAL_API_URL: http://main-backend:8001
+    depends_on:
+      main-backend:
+        condition: service_started
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.quanlytro-web.rule=Host(`demo.qltro.online`)"
+      - "traefik.http.routers.quanlytro-web.entrypoints=websecure"
+      - "traefik.http.routers.quanlytro-web.tls.certresolver=letsencrypt"
+      - "traefik.http.services.quanlytro-web.loadbalancer.server.port=3000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

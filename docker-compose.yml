@@ -1,0 +1,83 @@
+services:
+  main-db:
+    image: postgres:16-alpine
+    container_name: quanlytro_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${MAIN_DB_NAME}
+      POSTGRES_USER: ${MAIN_DB_USER}
+      POSTGRES_PASSWORD: ${MAIN_DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - main_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MAIN_DB_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  iot-db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: iot_timescaledb
+    restart: always
+    environment:
+      POSTGRES_DB: ${IOT_DB_NAME}
+      POSTGRES_USER: ${IOT_DB_USER}
+      POSTGRES_PASSWORD: ${IOT_DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - iot_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${IOT_DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mqtt-broker:
+    build: ./services/mqtt-broker
+    container_name: mqtt_broker
+    restart: always
+    ports:
+      - "1883:1883"
+      - "5000:5000"
+    environment:
+      DATABASE_URL: ${IOT_DB_URL}
+      REQUIRE_MQTT_AUTH: ${REQUIRE_MQTT_AUTH}
+    depends_on:
+      iot-db:
+        condition: service_healthy
+
+  main-backend:
+    build: ./Backend
+    container_name: quanlytro_backend
+    restart: always
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: ${MAIN_DB_URL}
+      MQTT_SERVICE_URL: ${MQTT_SERVICE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+    depends_on:
+      main-db:
+        condition: service_healthy
+      mqtt-broker:
+        condition: service_started
+
+  frontend:
+    build: ./Frontend
+    container_name: quanlytro_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      INTERNAL_API_URL: http://main-backend:8001
+    depends_on:
+      main-backend:
+        condition: service_started
+
+volumes:
+  main_postgres_data:
+  iot_postgres_data:

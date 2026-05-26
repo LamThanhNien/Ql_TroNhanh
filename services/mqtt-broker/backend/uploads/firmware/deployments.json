@@ -1,0 +1,2554 @@
+{
+  "deployments": {
+    "dep_20260507_085754_7bb5c3": {
+      "deployment_id": "dep_20260507_085754_7bb5c3",
+      "device_id": "esp32_kitchen",
+      "release_id": null,
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-07T08:57:54.382849Z",
+      "finished_at": "2026-05-07T08:58:02.580899Z",
+      "error_message": "RuntimeError: PlatformIO CLI (pio) not found in PATH. Install: pip install platformio",
+      "events": [
+        {
+          "ts": "2026-05-07T08:57:54.387404Z",
+          "phase": "train",
+          "status": "start"
+        }
+      ]
+    },
+    "dep_20260509_140330_ff806e": {
+      "deployment_id": "dep_20260509_140330_ff806e",
+      "device_id": "esp32_kitchen",
+      "release_id": null,
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T14:03:30.589591Z",
+      "finished_at": "2026-05-09T14:03:58.314426Z",
+      "error_message": "CalledProcessError: Command '['C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe', 'D:\\\\NCKH\\\\quan-ly-tro\\\\services\\\\SVM\\\\src\\\\train_rule_export.py', '--device-id', 'esp32_kitchen', '--api-base', 'http://192.168.1.4:5000', '--history-limit', '0', '--output-dir', 'D:\\\\NCKH\\\\quan-ly-tro\\\\services\\\\SVM\\\\esp32_export', '--log-file', 'D:\\\\NCKH\\\\quan-ly-tro\\\\services\\\\SVM\\\\logs\\\\dep_20260509_140330_ff806e_train.log']' returned non-zero exit status 1.",
+      "events": [
+        {
+          "ts": "2026-05-09T14:03:30.599979Z",
+          "phase": "train",
+          "status": "start"
+        }
+      ]
+    },
+    "dep_20260509_141927_d8f2ca": {
+      "deployment_id": "dep_20260509_141927_d8f2ca",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_1f43ce6d8c",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T14:19:27.304207Z",
+      "finished_at": "2026-05-09T14:21:12.779535Z",
+      "error_message": "Update error: Could Not Activate The Firmware",
+      "events": [
+        {
+          "ts": "2026-05-09T14:19:27.323028Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T14:19:30.088107Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T14:21:07.881365Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_141927_d8f2ca_build.log"
+        },
+        {
+          "ts": "2026-05-09T14:21:08.183235Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:08.198524Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:08.730135Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:09.104021Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:09.445855Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:09.836582Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:10.179463Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:10.620698Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:10.952841Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:11.348793Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:11.688709Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:12.100831Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:12.711547Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1421.1"
+        },
+        {
+          "ts": "2026-05-09T14:21:12.769427Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "Update error: Could Not Activate The Firmware",
+          "version": "v20260509.1421.1"
+        }
+      ]
+    },
+    "dep_20260509_145837_879c47": {
+      "deployment_id": "dep_20260509_145837_879c47",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_9840b1a476",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T14:58:37.119094Z",
+      "finished_at": "2026-05-09T14:59:54.954562Z",
+      "error_message": "Update error: Could Not Activate The Firmware",
+      "events": [
+        {
+          "ts": "2026-05-09T14:58:37.123382Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T14:59:01.329710Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T14:59:47.692232Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_145837_879c47_build.log"
+        },
+        {
+          "ts": "2026-05-09T14:59:48.556891Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:48.565313Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:49.097269Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:50.742388Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:50.754845Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:50.821917Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:51.274936Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:52.815053Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:52.829642Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:53.246162Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:53.708783Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:54.257138Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:54.897477Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1459.1"
+        },
+        {
+          "ts": "2026-05-09T14:59:54.942290Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "Update error: Could Not Activate The Firmware",
+          "version": "v20260509.1459.1"
+        }
+      ]
+    },
+    "dep_20260509_151514_520b87": {
+      "deployment_id": "dep_20260509_151514_520b87",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_76d742d54b",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T15:15:14.989489Z",
+      "finished_at": "2026-05-09T15:15:48.871832Z",
+      "error_message": "Update.end() fail: code=9 Could Not Activate The Firmware",
+      "events": [
+        {
+          "ts": "2026-05-09T15:15:15.002435Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T15:15:18.585880Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T15:15:42.412734Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_151514_520b87_build.log"
+        },
+        {
+          "ts": "2026-05-09T15:15:42.509772Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:42.539004Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:44.026368Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:44.030278Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:44.045693Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:44.534306Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:45.175082Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:45.892540Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:46.356318Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.058834Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.063799Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.117954Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.758436Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.797281Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260509.1515.1"
+        },
+        {
+          "ts": "2026-05-09T15:15:48.842518Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "Update.end() fail: code=9 Could Not Activate The Firmware",
+          "version": "v20260509.1515.1"
+        }
+      ]
+    },
+    "dep_20260509_152239_eedcec": {
+      "deployment_id": "dep_20260509_152239_eedcec",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_3636f26625",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T15:22:39.300100Z",
+      "finished_at": "2026-05-09T15:23:06.202312Z",
+      "error_message": "Update.end() fail: code=9 Could Not Activate The Firmware",
+      "events": [
+        {
+          "ts": "2026-05-09T15:22:39.306668Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T15:22:42.188826Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T15:23:01.816860Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_152239_eedcec_build.log"
+        },
+        {
+          "ts": "2026-05-09T15:23:01.907687Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:01.916162Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:02.004918Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:02.334486Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:02.679798Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:04.102236Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:04.118849Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:04.137646Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:04.261870Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:05.643122Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:05.646373Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:05.672276Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:06.008860Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:06.061942Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260509.1522.1"
+        },
+        {
+          "ts": "2026-05-09T15:23:06.077085Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "Update.end() fail: code=9 Could Not Activate The Firmware",
+          "version": "v20260509.1522.1"
+        }
+      ]
+    },
+    "dep_20260509_153443_807b00": {
+      "deployment_id": "dep_20260509_153443_807b00",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_61b7208c9a",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-09T15:34:43.795112Z",
+      "finished_at": "2026-05-09T15:35:07.036181Z",
+      "error_message": "err=9 Could Not Activate The Firmware. P: run=app0(1920k) next=app1(1920k) bin=945k",
+      "events": [
+        {
+          "ts": "2026-05-09T15:34:43.803933Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T15:34:45.955327Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T15:35:01.960962Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_153443_807b00_build.log"
+        },
+        {
+          "ts": "2026-05-09T15:35:02.052763Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:02.078492Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:02.308929Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:02.760653Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:03.218529Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:04.378221Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:04.480519Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:05.899347Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:05.914453Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:05.939565Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:05.960169Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:06.252721Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:06.947067Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:06.996193Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-09T15:35:07.011818Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "err=9 Could Not Activate The Firmware. P: run=app0(1920k) next=app1(1920k) bin=945k",
+          "version": "v20260509.1534.1"
+        }
+      ]
+    },
+    "dep_20260509_154610_0e25a9": {
+      "deployment_id": "dep_20260509_154610_0e25a9",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_42511e16c0",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-09T15:46:10.031598Z",
+      "finished_at": "2026-05-09T15:51:10.252272Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-09T15:46:10.055736Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T15:46:12.239653Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T15:51:03.845285Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_154610_0e25a9_build.log"
+        },
+        {
+          "ts": "2026-05-09T15:51:04.289371Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:04.324165Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:05.617150Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:05.644982Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:05.778086Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:06.393227Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:06.852320Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:07.347871Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:07.937443Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:08.390111Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:09.025932Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:09.483300Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:10.036576Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:10.173200Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:10.205966Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260509.1546.1"
+        },
+        {
+          "ts": "2026-05-09T15:51:10.227675Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260509.1546.1"
+        }
+      ]
+    },
+    "dep_20260509_164811_0b07f3": {
+      "deployment_id": "dep_20260509_164811_0b07f3",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_d893724c73",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-09T16:48:11.891003Z",
+      "finished_at": "2026-05-09T16:49:03.726373Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-09T16:48:11.903393Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-09T16:48:15.031828Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-09T16:48:55.890409Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260509_164811_0b07f3_build.log"
+        },
+        {
+          "ts": "2026-05-09T16:48:56.388637Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:56.479483Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:56.526906Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:57.731745Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:57.931155Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:58.724172Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:59.333495Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:48:59.947704Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:00.761227Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:01.384929Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:02.195005Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:02.817921Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:03.534193Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:03.577534Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:03.658239Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260509.1648.1"
+        },
+        {
+          "ts": "2026-05-09T16:49:03.707124Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260509.1648.1"
+        }
+      ]
+    },
+    "dep_20260510_171936_0857d5": {
+      "deployment_id": "dep_20260510_171936_0857d5",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_034dbdff86",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-10T17:19:36.284901Z",
+      "finished_at": "2026-05-10T17:20:41.323500Z",
+      "error_message": "HTTP -1",
+      "events": [
+        {
+          "ts": "2026-05-10T17:19:36.295895Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-10T17:19:56.786161Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-10T17:20:41.079667Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260510_171936_0857d5_build.log"
+        },
+        {
+          "ts": "2026-05-10T17:20:41.159137Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260510.1719.1"
+        },
+        {
+          "ts": "2026-05-10T17:20:41.261823Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260510.1719.1"
+        },
+        {
+          "ts": "2026-05-10T17:20:41.308913Z",
+          "phase": "download",
+          "status": "fail",
+          "progress": 0,
+          "message": "HTTP -1",
+          "version": "v20260510.1719.1"
+        }
+      ]
+    },
+    "dep_20260510_172341_aa675f": {
+      "deployment_id": "dep_20260510_172341_aa675f",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_2c4edc7f38",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-10T17:23:41.657032Z",
+      "finished_at": "2026-05-10T17:24:06.591327Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-10T17:23:41.661804Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-10T17:23:43.731745Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-10T17:24:00.676467Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260510_172341_aa675f_build.log"
+        },
+        {
+          "ts": "2026-05-10T17:24:00.812376Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:00.841690Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:00.898909Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:03.421772Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:03.424975Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:03.445396Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:03.465086Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:03.604047Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:04.252750Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:04.710920Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:05.341988Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:05.795832Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:06.343408Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:06.388174Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:06.455345Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260510.1723.1"
+        },
+        {
+          "ts": "2026-05-10T17:24:06.567063Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260510.1723.1"
+        }
+      ]
+    },
+    "dep_20260510_173248_61e2d4": {
+      "deployment_id": "dep_20260510_173248_61e2d4",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_656a285f5e",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-10T17:32:48.604042Z",
+      "finished_at": "2026-05-10T17:33:12.087069Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-10T17:32:48.611630Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-10T17:32:50.783827Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-10T17:33:04.510122Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "D:\\NCKH\\quan-ly-tro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260510_173248_61e2d4_build.log"
+        },
+        {
+          "ts": "2026-05-10T17:33:04.658811Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:04.702750Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:04.748128Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:05.541517Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:06.150945Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:06.963826Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:07.587864Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:08.328936Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:09.147808Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:09.750334Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:10.574814Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:11.192127Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:11.900477Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:11.957649Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:12.039770Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260510.1732.1"
+        },
+        {
+          "ts": "2026-05-10T17:33:12.077859Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260510.1732.1"
+        }
+      ]
+    },
+    "dep_20260512_102229_d1b848": {
+      "deployment_id": "dep_20260512_102229_d1b848",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_a4ec127813",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-12T10:22:29.457891Z",
+      "finished_at": "2026-05-12T10:38:10.781638Z",
+      "error_message": "OTA status timeout: no response from esp32_demo01 within 600s",
+      "events": [
+        {
+          "ts": "2026-05-12T10:22:29.468531Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-12T10:22:39.551497Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-12T10:28:09.636315Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260512_102229_d1b848_build.log"
+        },
+        {
+          "ts": "2026-05-12T10:28:09.700646Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260512.1022.1"
+        },
+        {
+          "ts": "2026-05-12T10:38:10.819252Z",
+          "phase": "ota",
+          "status": "timeout",
+          "message": "No OTA status received within 600s"
+        }
+      ]
+    },
+    "dep_20260516_034437_56ef3f": {
+      "deployment_id": "dep_20260516_034437_56ef3f",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_f59ea6a7a3",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-16T03:44:37.285719Z",
+      "finished_at": "2026-05-16T03:45:17.924200Z",
+      "error_message": "HTTP error: connection refused",
+      "events": [
+        {
+          "ts": "2026-05-16T03:44:37.294061Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-16T03:44:47.809030Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-16T03:45:17.113092Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260516_034437_56ef3f_build.log"
+        },
+        {
+          "ts": "2026-05-16T03:45:17.186377Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260516.0344.1"
+        },
+        {
+          "ts": "2026-05-16T03:45:17.216856Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260516.0344.1"
+        },
+        {
+          "ts": "2026-05-16T03:45:17.910627Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "HTTP error: connection refused",
+          "version": "v20260516.0344.1"
+        },
+        {
+          "ts": "2026-05-16T04:04:11.676961Z",
+          "phase": "boot",
+          "status": "online",
+          "progress": 0,
+          "message": "v0.0.0.0",
+          "version": "v20260516.0344.1"
+        }
+      ]
+    },
+    "dep_20260516_040423_e5de34": {
+      "deployment_id": "dep_20260516_040423_e5de34",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_093d81085f",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-16T04:04:23.021681Z",
+      "finished_at": "2026-05-16T04:04:36.120160Z",
+      "error_message": "HTTP error: connection refused",
+      "events": [
+        {
+          "ts": "2026-05-16T04:04:23.039362Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-16T04:04:24.872946Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-16T04:04:35.655398Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260516_040423_e5de34_build.log"
+        },
+        {
+          "ts": "2026-05-16T04:04:35.727428Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260516.0404.1"
+        },
+        {
+          "ts": "2026-05-16T04:04:35.764162Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260516.0404.1"
+        },
+        {
+          "ts": "2026-05-16T04:04:36.110639Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "HTTP error: connection refused",
+          "version": "v20260516.0404.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:06.505023Z",
+          "phase": "boot",
+          "status": "online",
+          "progress": 0,
+          "message": "v0.0.0.0",
+          "version": "v20260516.0404.1"
+        }
+      ]
+    },
+    "dep_20260516_040827_f162b2": {
+      "deployment_id": "dep_20260516_040827_f162b2",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_1bc51edf57",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-16T04:08:27.884008Z",
+      "finished_at": "2026-05-16T04:08:47.531534Z",
+      "error_message": "Update error: Could Not Activate The Firmware",
+      "events": [
+        {
+          "ts": "2026-05-16T04:08:27.891011Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-16T04:08:29.714702Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-16T04:08:39.887057Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260516_040827_f162b2_build.log"
+        },
+        {
+          "ts": "2026-05-16T04:08:39.965860Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:40.096271Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:42.048634Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:42.093516Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:42.103568Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:42.529256Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:43.466180Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:44.154973Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:45.096075Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:45.616483Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:46.364081Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:46.868938Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:47.476425Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:08:47.520432Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "Update error: Could Not Activate The Firmware",
+          "version": "v20260516.0408.1"
+        }
+      ]
+    },
+    "dep_20260516_041206_c6352a": {
+      "deployment_id": "dep_20260516_041206_c6352a",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_4e1c87d9bd",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-16T04:12:06.050166Z",
+      "finished_at": "2026-05-16T04:13:23.339136Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-16T04:12:06.061831Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-16T04:12:07.880275Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-16T04:13:15.448368Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260516_041206_c6352a_build.log"
+        },
+        {
+          "ts": "2026-05-16T04:13:15.512015Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:15.555930Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "starting",
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:16.012412Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:17.488533Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:17.688529Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:18.422133Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:18.972841Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:19.693801Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:20.223571Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:20.977612Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:21.517058Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:22.233345Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:23.079826Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:23.287903Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260516.0412.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:23.328039Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260516.0412.1"
+        }
+      ]
+    },
+    "rbk_20260516_041336_dae0f2": {
+      "deployment_id": "rbk_20260516_041336_dae0f2",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_fd02c86aec",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-16T04:13:36.768539Z",
+      "finished_at": "2026-05-16T04:13:44.463834Z",
+      "error_message": "err=9 Could Not Activate The Firmware. P: run=app1(1280k) next=app0(1280k) bin=901k",
+      "events": [
+        {
+          "ts": "2026-05-16T04:13:36.847352Z",
+          "phase": "rollback",
+          "status": "sent",
+          "version": "v20260516.0413.1",
+          "original_version": "v20260516.0408.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:36.946150Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:37.001341Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:38.717755Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:38.722908Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:39.288270Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:39.970093Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:40.800619Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:41.471532Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:42.126011Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:42.967478Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:43.624817Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:44.388492Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:44.444577Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260516.0413.1"
+        },
+        {
+          "ts": "2026-05-16T04:13:44.454812Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "err=9 Could Not Activate The Firmware. P: run=app1(1280k) next=app0(1280k) bin=901k",
+          "version": "v20260516.0413.1"
+        }
+      ]
+    },
+    "rbk_20260516_041841_b5defc": {
+      "deployment_id": "rbk_20260516_041841_b5defc",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_1c58dea576",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-16T04:18:41.816636Z",
+      "finished_at": "2026-05-16T04:18:50.510960Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-16T04:18:41.934676Z",
+          "phase": "rollback",
+          "status": "sent",
+          "version": "v20260516.0418.1",
+          "original_version": "v20260509.1534.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:42.004135Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:42.052163Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:42.876572Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:43.581367Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:45.092608Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:45.331768Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:45.980604Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:46.665146Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:47.523450Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:48.216990Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:49.058756Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:50.105890Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:50.280388Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:50.371430Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-16T04:18:50.483727Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260516.0418.1"
+        }
+      ]
+    },
+    "dep_20260516_041911_0a1199": {
+      "deployment_id": "dep_20260516_041911_0a1199",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_e1e9b18129",
+      "state": "OTA_SUCCESS",
+      "started_at": "2026-05-16T04:19:11.267404Z",
+      "finished_at": "2026-05-16T04:19:37.756400Z",
+      "error_message": null,
+      "events": [
+        {
+          "ts": "2026-05-16T04:19:11.285899Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-16T04:19:13.038703Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-16T04:19:29.250737Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260516_041911_0a1199_build.log"
+        },
+        {
+          "ts": "2026-05-16T04:19:29.324191Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:29.416364Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:29.631659Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:30.279813Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:30.959172Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:31.800269Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:32.476597Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:33.338062Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:34.006043Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:34.860917Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:35.569503Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:36.392842Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:37.421481Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:37.589161Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:37.677046Z",
+          "phase": "flash",
+          "status": "progress",
+          "progress": 100,
+          "message": "flash complete",
+          "version": "v20260516.0419.1"
+        },
+        {
+          "ts": "2026-05-16T04:19:37.731446Z",
+          "phase": "reboot",
+          "status": "success",
+          "progress": 100,
+          "message": "rebooting",
+          "version": "v20260516.0419.1"
+        }
+      ]
+    },
+    "dep_20260524_125839_f20223": {
+      "deployment_id": "dep_20260524_125839_f20223",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_7e3043ab03",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-24T12:58:39.622645Z",
+      "finished_at": "2026-05-24T12:59:39.026348Z",
+      "error_message": "err=9 Could Not Activate The Firmware. P: run=app0(1280k) next=app1(1280k) bin=946k",
+      "events": [
+        {
+          "ts": "2026-05-24T12:58:39.659948Z",
+          "phase": "train",
+          "status": "start",
+          "use_sample_data": false
+        },
+        {
+          "ts": "2026-05-24T12:58:49.398784Z",
+          "phase": "build",
+          "status": "start"
+        },
+        {
+          "ts": "2026-05-24T12:59:12.695103Z",
+          "phase": "build",
+          "status": "log_saved",
+          "log_file": "C:\\Users\\Max\\Desktop\\QuanLyTro\\services\\mqtt-broker\\backend\\uploads\\firmware\\build_logs\\dep_20260524_125839_f20223_build.log"
+        },
+        {
+          "ts": "2026-05-24T12:59:12.748160Z",
+          "phase": "notify",
+          "status": "sent",
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:36.818295Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:36.875401Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:37.027712Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:37.229782Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:37.438688Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:37.667978Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:37.887230Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:38.087131Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:38.306798Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:38.516161Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:38.726466Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:38.960867Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:39.002998Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260524.1258.1"
+        },
+        {
+          "ts": "2026-05-24T12:59:39.017338Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "err=9 Could Not Activate The Firmware. P: run=app0(1280k) next=app1(1280k) bin=946k",
+          "version": "v20260524.1258.1"
+        }
+      ]
+    },
+    "rbk_20260524_125956_34db8c": {
+      "deployment_id": "rbk_20260524_125956_34db8c",
+      "device_id": "esp32_demo01",
+      "release_id": "rel_925d7371b7",
+      "state": "OTA_FAIL",
+      "started_at": "2026-05-24T12:59:56.041343Z",
+      "finished_at": "2026-05-24T13:00:32.757334Z",
+      "error_message": "err=9 Could Not Activate The Firmware. P: run=app0(1280k) next=app1(1280k) bin=945k",
+      "events": [
+        {
+          "ts": "2026-05-24T12:59:56.161119Z",
+          "phase": "rollback",
+          "status": "sent",
+          "version": "v20260524.1259.1",
+          "original_version": "v20260516.0418.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:29.340868Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": "connecting",
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:29.355001Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 0,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:29.611428Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 10,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:29.894768Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 20,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.428490Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 30,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.436518Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 40,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.456153Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 50,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.473167Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 60,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.632251Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 70,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:31.921232Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 80,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:32.274562Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 90,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:32.668960Z",
+          "phase": "download",
+          "status": "progress",
+          "progress": 100,
+          "message": null,
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:32.723042Z",
+          "phase": "verify",
+          "status": "progress",
+          "progress": 100,
+          "message": "sha256 ok",
+          "version": "v20260524.1259.1"
+        },
+        {
+          "ts": "2026-05-24T13:00:32.740291Z",
+          "phase": "flash",
+          "status": "fail",
+          "progress": 0,
+          "message": "err=9 Could Not Activate The Firmware. P: run=app0(1280k) next=app1(1280k) bin=945k",
+          "version": "v20260524.1259.1"
+        }
+      ]
+    }
+  }
+}

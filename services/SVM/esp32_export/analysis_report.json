@@ -1,0 +1,58 @@
+{
+  "device_id": "esp32_demo01",
+  "source": "api:http://192.168.2.20:5000/api/devices/esp32_demo01/history?limit=1000",
+  "rows_raw": 1000,
+  "rows_cleaned": 1000,
+  "rows_clean_training": 906,
+  "feature_names": [
+    "x1_electricity_delta",
+    "x2_water_delta",
+    "x3_abs_electricity_dev",
+    "x4_abs_water_dev",
+    "x5_hour_sin",
+    "x6_hour_cos"
+  ],
+  "ema_alpha": 0.08,
+  "warmup_samples_recommended": 38,
+  "model_name": "SGDOneClassSVM",
+  "best_params": {
+    "nu": 0.14
+  },
+  "objective": 0.09837722085004645,
+  "threshold_percentile": 95.0,
+  "inlier_ratio_clean": 0.9492273730684326,
+  "inlier_ratio_all": 0.954,
+  "outlier_ratio_all": 0.046,
+  "weights_raw": [
+    3.2970558586220977,
+    0.03551606230678755,
+    10.887345805585829,
+    0.0009427994327269998,
+    0.001240213575600696,
+    -0.0015780020751424352
+  ],
+  "bias_raw": 0.0017725122342878673,
+  "anomaly_score_offset": 0.2101844826870845,
+  "anomaly_threshold": 0.20938134374869227,
+  "anomaly_dynamic_range": 0.00021158625417347365,
+  "temporal_filter": {
+    "rolling_window": 30,
+    "sustained_e_threshold": 0.0023391,
+    "sustained_min_samples": 32,
+    "ratio_flat_max": 1.8349874809201168,
+    "water_suppress_max": 0.0,
+    "warmup_min_samples": 38,
+    "hard_electricity_kwh_per_min": 0.03,
+    "hard_water_l_per_min": 3.0,
+    "ratio_reset_consec": 3,
+    "ratio_reset_value": 2.634987480920117,
+    "new_load_min_samples": 30,
+    "new_load_e_multiplier": 2.5
+  },
+  "score_stats": {
+    "anomaly_min": -0.40597543495271343,
+    "anomaly_max": 0.2095963186159382,
+    "anomaly_p95_clean": 0.20938134374869227,
+    "anomaly_p995_clean": 0.20959293000286575
+  }
+}

@@ -1,0 +1,59 @@
+# Exclude everything by default
+/*
+
+# Include only Backend, Frontend, services, and scripts
+!Backend/
+!Frontend/
+!.gitignore
+!services/
+!scripts/
+!run-project.bat
+!run-project.ps1
+!README.md
+!docker-compose.yml
+!docker-compose.prod.yml
+!docs/
+
+# Ignore dotfiles (.*) at root
+.*
+!.gitignore
+
+# Ignore all .md files except README + docs/
+**/*.md
+!README.md
+!docs/**/*.md
+
+# Backend
+Backend/__pycache__/
+Backend/**/__pycache__/
+Backend/**/*.pyc
+Backend/**/*.pyo
+Backend/*.db
+Backend/uploads/
+Backend/private_uploads/
+Backend/.env
+Backend/.env.*
+Backend/venv/
+
+# Frontend
+Frontend/node_modules/
+Frontend/.next/
+Frontend/.env
+Frontend/.env.*
+Frontend/.env.local
+
+# Services
+services/**/__pycache__/
+services/**/*.pyc
+services/**/.env
+
+# Graphify (knowledge graph output)
+graphify-out/
+.graphify_*
+
+# Environment files (never commit)
+.env
+.env.dev
+.env.prod
+!.env.dev.example
+!.env.prod.example

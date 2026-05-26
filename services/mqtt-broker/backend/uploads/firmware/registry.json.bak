@@ -1,0 +1,180 @@
+{
+  "devices": {
+    "esp32_kitchen": {
+      "device_id": "esp32_kitchen",
+      "current_version": "v0.0.0.0",
+      "last_seen_at": "2026-05-09T14:03:58.416789Z",
+      "status": "ONLINE"
+    },
+    "esp32_demo01": {
+      "device_id": "esp32_demo01",
+      "current_version": "v20260516.0412.1",
+      "last_seen_at": "2026-05-16T04:13:44.472853Z",
+      "status": "OTA_FAIL",
+      "last_trained_at": "2026-05-16T04:12:07.462837Z"
+    }
+  },
+  "releases": [
+    {
+      "release_id": "rel_1f43ce6d8c",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1421.1",
+      "file_name": "esp32_demo01_v20260509.1421.1.bin",
+      "checksum_sha256": "3be712855fdfd8d13436f12abd56155d5c34da961aba98790e1cc99eec3ad930",
+      "size_bytes": 967616,
+      "created_at": "2026-05-09T14:21:08.144262Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_9840b1a476",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1459.1",
+      "file_name": "esp32_demo01_v20260509.1459.1.bin",
+      "checksum_sha256": "1f192a54f385d662398e55bff57f7db64d7dc77c1d3a0fcc322e30c6b08eb255",
+      "size_bytes": 968304,
+      "created_at": "2026-05-09T14:59:48.522278Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_76d742d54b",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1515.1",
+      "file_name": "esp32_demo01_v20260509.1515.1.bin",
+      "checksum_sha256": "52205d95e778bb02deb6a8bf8505cef26e8b3f3d3bbb78cd205fdbf026ee5ee8",
+      "size_bytes": 968352,
+      "created_at": "2026-05-09T15:15:42.473147Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_3636f26625",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1522.1",
+      "file_name": "esp32_demo01_v20260509.1522.1.bin",
+      "checksum_sha256": "eaae99fbcf58d0047f0f25ab27d6d2835f97ca5885a6120d6fe5afce526837da",
+      "size_bytes": 968352,
+      "created_at": "2026-05-09T15:23:01.873938Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_61b7208c9a",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1534.1",
+      "file_name": "esp32_demo01_v20260509.1534.1.bin",
+      "checksum_sha256": "84b993bace550114f1d3bac93649fcbfc84d4236ec739a5234dab13d8b4607e3",
+      "size_bytes": 968368,
+      "created_at": "2026-05-09T15:35:02.005735Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_42511e16c0",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1546.1",
+      "file_name": "esp32_demo01_v20260509.1546.1.bin",
+      "checksum_sha256": "5ee8a337c23400a2dd7c1c7553cdc3d315f89b63f3e7d2afbc4b998e4fa05184",
+      "size_bytes": 923280,
+      "created_at": "2026-05-09T15:51:04.244809Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_d893724c73",
+      "device_id": "esp32_demo01",
+      "version": "v20260509.1648.1",
+      "file_name": "esp32_demo01_v20260509.1648.1.bin",
+      "checksum_sha256": "c55116652c3329a8d56fe14aa9789159daaa8423a659fdbd115bfd13c7cff1d2",
+      "size_bytes": 923488,
+      "created_at": "2026-05-09T16:48:56.341945Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_034dbdff86",
+      "device_id": "esp32_demo01",
+      "version": "v20260510.1719.1",
+      "file_name": "esp32_demo01_v20260510.1719.1.bin",
+      "checksum_sha256": "3ddd5e0d634ae17179ccca90ed82bc0c2da540c43846263a01fbbebbac054ecd",
+      "size_bytes": 923616,
+      "created_at": "2026-05-10T17:20:41.124960Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_2c4edc7f38",
+      "device_id": "esp32_demo01",
+      "version": "v20260510.1723.1",
+      "file_name": "esp32_demo01_v20260510.1723.1.bin",
+      "checksum_sha256": "240b4ebbfc1a37a3fcbf28c43bcf3a057552956dae62ceeee085522d2e00f87d",
+      "size_bytes": 923616,
+      "created_at": "2026-05-10T17:24:00.754430Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_656a285f5e",
+      "device_id": "esp32_demo01",
+      "version": "v20260510.1732.1",
+      "file_name": "esp32_demo01_v20260510.1732.1.bin",
+      "checksum_sha256": "6c551495a7fca5617c04aebc25ef9f3237350b81f70a482d65bef75a592c42ef",
+      "size_bytes": 923616,
+      "created_at": "2026-05-10T17:33:04.619439Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_a4ec127813",
+      "device_id": "esp32_demo01",
+      "version": "v20260512.1022.1",
+      "file_name": "esp32_demo01_v20260512.1022.1.bin",
+      "checksum_sha256": "5a4520a9e0ae18057dd83aeffec48ebaf903615b346a948e19070df86a00347c",
+      "size_bytes": 923568,
+      "created_at": "2026-05-12T10:28:09.665531Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_f59ea6a7a3",
+      "device_id": "esp32_demo01",
+      "version": "v20260516.0344.1",
+      "file_name": "esp32_demo01_v20260516.0344.1.bin",
+      "checksum_sha256": "074213046b478348271edbc37ecea86c6ba502f142065f8141b9f83f8675a864",
+      "size_bytes": 923568,
+      "created_at": "2026-05-16T03:45:17.151817Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_093d81085f",
+      "device_id": "esp32_demo01",
+      "version": "v20260516.0404.1",
+      "file_name": "esp32_demo01_v20260516.0404.1.bin",
+      "checksum_sha256": "c88985075339e4124f59f156f175336cbf24c8d05b099092d62afce5b92f4296",
+      "size_bytes": 923584,
+      "created_at": "2026-05-16T04:04:35.699955Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_1bc51edf57",
+      "device_id": "esp32_demo01",
+      "version": "v20260516.0408.1",
+      "file_name": "esp32_demo01_v20260516.0408.1.bin",
+      "checksum_sha256": "6c824b10237358d45ddcc04417f46cf02da77c14cfdaa8ce827c4e121fe3c78c",
+      "size_bytes": 923584,
+      "created_at": "2026-05-16T04:08:39.936644Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_4e1c87d9bd",
+      "device_id": "esp32_demo01",
+      "version": "v20260516.0412.1",
+      "file_name": "esp32_demo01_v20260516.0412.1.bin",
+      "checksum_sha256": "143bbf0a4100a586b766606def74da84c723f2191213b8a0ec0c8f727632b00c",
+      "size_bytes": 968752,
+      "created_at": "2026-05-16T04:13:15.488633Z",
+      "created_by": "ota_service"
+    },
+    {
+      "release_id": "rel_fd02c86aec",
+      "device_id": "esp32_demo01",
+      "version": "v20260516.0413.1",
+      "file_name": "esp32_demo01_v20260516.0413.1.bin",
+      "checksum_sha256": "6c824b10237358d45ddcc04417f46cf02da77c14cfdaa8ce827c4e121fe3c78c",
+      "size_bytes": 923584,
+      "created_at": "2026-05-16T04:13:36.814921Z",
+      "created_by": "rollback",
+      "original_version": "v20260516.0408.1"
+    }
+  ]
+}
